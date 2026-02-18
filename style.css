@@ -1,60 +1,55 @@
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  margin: 0;
+const paras = [
+`Typing regularly improves your speed and accuracy. When you practice daily with focus your fingers learn the correct keys automatically. Always sit straight and avoid looking at the keyboard. Accuracy first then speed comes naturally with repetition and discipline.`,
+
+`Computers are used in every field today. Fast typing helps students and office workers complete tasks quickly. Long paragraph typing builds rhythm and control. Try to beat your score every day and measure your words per minute honestly.`
+
+];
+
+let text="";
+let time=60;
+let timer=null;
+
+function showPractice(){
+  hideAll();
+  document.getElementById("practice").classList.remove("hidden");
 }
 
-header {
-  background: #e74c3c;
-  color: white;
-  text-align: center;
-  padding: 15px;
+function showTest(){
+  hideAll();
+  document.getElementById("test").classList.remove("hidden");
 }
 
-.brand {
-  font-size: 14px;
-  margin-top: 5px;
+function hideAll(){
+  document.getElementById("practice").classList.add("hidden");
+  document.getElementById("test").classList.add("hidden");
 }
 
-.container {
-  max-width: 800px;
-  margin: 30px auto;
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+function start(){
+  text = paras[Math.floor(Math.random()*paras.length)];
+  document.getElementById("para").innerText=text;
+  document.getElementById("box").value="";
+  time=60;
+  document.getElementById("time").innerText=time;
+
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    time--;
+    document.getElementById("time").innerText=time;
+    if(time<=0) clearInterval(timer);
+  },1000);
 }
 
-#paragraph {
-  font-size: 18px;
-  line-height: 1.6;
-  background: #fafafa;
-  padding: 15px;
-  border-radius: 8px;
-}
+function check(){
+  let typed=document.getElementById("box").value;
+  let correct=0;
 
-textarea {
-  width: 100%;
-  height: 120px;
-  margin-top: 15px;
-  font-size: 16px;
-  padding: 10px;
-}
+  for(let i=0;i<typed.length;i++){
+    if(typed[i]===text[i]) correct++;
+  }
 
-.stats {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 15px;
-  font-size: 18px;
-}
+  let acc = typed.length ? Math.round(correct/typed.length*100):0;
+  let wpm = Math.round((typed.length/5)/( (60-time+1)/60 ));
 
-button {
-  margin-top: 15px;
-  padding: 12px 20px;
-  font-size: 16px;
-  background: #e74c3c;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+  document.getElementById("acc").innerText=acc;
+  document.getElementById("wpm").innerText=wpm;
 }
