@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Type Guru – Typing Guru Test</title>
+<meta name="description" content="Type Guru - Free Typing Guru Test with big paragraphs">
+<meta name="keywords" content="typing guru, typing test, type guru, typing practice">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>TYPING GURU</h1>
+  <div class="brand">
+    💻 HARSHIT
+  </div>
+</header>
+
+<div class="container">
+
+  <h2>TYPE GURU TYPING TEST</h2>
+
+  <p id="paragraph"></p>
+
+  <textarea id="inputBox" placeholder="Type here..." oninput="checkTyping()"></textarea>
+
+  <div class="stats">
+    <div>Time: <span id="time">60</span>s</div>
+    <div>WPM: <span id="wpm">0</span></div>
+    <div>Accuracy: <span id="acc">0</span>%</div>
+  </div>
+
+  <button onclick="startTest()">START TEST</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
